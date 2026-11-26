@@ -1,0 +1,31 @@
+image: maven:3.8-openjdk-17
+
+stages:
+    - build
+    - test
+
+
+cache:
+  paths:
+    - .m2/repository
+    - target
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+before_script:
+  - git config --global http.sslVerify false
+  - git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-etu.fil.univ-lille.fr/l3s6-projet-g6-aknt/carcassonne.git libs/carcassonne
+  - cd libs/carcassonne
+  - mvn clean install -DskipTests
+  - cd $CI_PROJECT_DIR
+
+build_arbitre:
+  stage: build
+  script:
+    - mvn compile
+
+test:
+  stage: test
+  script:
+    - mvn clean test

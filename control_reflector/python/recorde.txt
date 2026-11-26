@@ -1,0 +1,5 @@
+# Fichier permettant de charger une partie
+
+1 ENTERS 
+1 BONJOUR 
+1 AUREVOIR 
